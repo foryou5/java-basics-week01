@@ -1,6 +1,5 @@
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.sql.SQLOutput;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -18,16 +17,16 @@ public class Main {
             if(!sc.hasNext()){
                 break;
             }
-            BigDecimal amoumt = sc.nextBigDecimal();
-            service.add(new Expense(category,amoumt));
+            BigDecimal amount = sc.nextBigDecimal();
+            service.add(new Expense(category,amount));
         }
         sc.close();
         if(service.count()==0){
-            System.out.println("未记录任何输出");
+            System.out.println("未记录任何支出");
             return;
         }
-        System.out.println("记录笔数:" + service.count());
-        System.out.println("支出总额" + service.total().setScale(2,RoundingMode.HALF_UP));
+        System.out.println("记录笔数：" + service.count());
+        System.out.println("支出总额：" + service.total().setScale(2,RoundingMode.HALF_UP));
         System.out.println("分类明细：");
 
         for (Map.Entry<String, BigDecimal> entry : service.totalByCategory().entrySet()) {
